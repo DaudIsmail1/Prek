@@ -89,7 +89,7 @@ class _SignUpState extends State<SignUp> {
                   decoration: InputDecoration(
                     hintText: 'Your Password',
                     labelText: 'Password',
-                    errorText: 'Password entered is wrong',
+                    //errorText: 'Password entered is wrong',
                     icon: Icon(
                       CupertinoIcons.padlock,
                       color: Color(0xFFFFDE59),
@@ -114,7 +114,7 @@ class _SignUpState extends State<SignUp> {
                 ),
               ),
 
-              SizedBox(height: 10),
+              SizedBox(height: 20),
 
               //password
               SizedBox(
@@ -126,7 +126,7 @@ class _SignUpState extends State<SignUp> {
                   decoration: InputDecoration(
                     hintText: 'Your Password',
                     labelText: 'Password',
-                    errorText: 'Password entered is wrong',
+                    //errorText: 'Password entered is wrong',
                     icon: Icon(
                       CupertinoIcons.padlock,
                       color: Color(0xFFFFDE59),
