@@ -99,7 +99,7 @@ rule CXX_SHARED_LIBRARY_LINKER__url_launcher_linux_plugin_Debug
 # Rule for re-running cmake.
 
 rule RERUN_CMAKE
-  command = /usr/bin/cmake --regenerate-during-build -S/home/zzq/2025-Prek/linux -B/home/zzq/2025-Prek/build/linux/x64/debug
+  command = /usr/bin/cmake --regenerate-during-build -S/home/zzq/2025-Prek/prek-app/linux -B/home/zzq/2025-Prek/prek-app/build/linux/x64/debug
   description = Re-running CMake...
   generator = 1
 

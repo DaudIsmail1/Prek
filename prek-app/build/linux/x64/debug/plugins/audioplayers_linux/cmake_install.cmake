@@ -1,8 +1,8 @@
-# Install script for directory: /home/zzq/2025-Prek/linux/flutter/ephemeral/.plugin_symlinks/audioplayers_linux/linux
+# Install script for directory: /home/zzq/2025-Prek/prek-app/linux/flutter/ephemeral/.plugin_symlinks/audioplayers_linux/linux
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
-  set(CMAKE_INSTALL_PREFIX "/home/zzq/2025-Prek/build/linux/x64/debug/bundle")
+  set(CMAKE_INSTALL_PREFIX "/home/zzq/2025-Prek/prek-app/build/linux/x64/debug/bundle")
 endif()
 string(REGEX REPLACE "/$" "" CMAKE_INSTALL_PREFIX "${CMAKE_INSTALL_PREFIX}")
 
