@@ -4,6 +4,7 @@
 /home/zzq/2025-Prek/prek-app/build/linux/x64/debug/bundle/lib/libaudioplayers_linux_plugin.so
 /home/zzq/2025-Prek/prek-app/build/linux/x64/debug/bundle/lib/libgtk_plugin.so
 /home/zzq/2025-Prek/prek-app/build/linux/x64/debug/bundle/lib/liburl_launcher_linux_plugin.so
+/home/zzq/2025-Prek/prek-app/build/linux/x64/debug/bundle/lib/native_assets.json
 /home/zzq/2025-Prek/prek-app/build/linux/x64/debug/bundle/data/flutter_assets/AssetManifest.json
 /home/zzq/2025-Prek/prek-app/build/linux/x64/debug/bundle/data/flutter_assets/images/google_logo.png
 /home/zzq/2025-Prek/prek-app/build/linux/x64/debug/bundle/data/flutter_assets/images/prek_logo.png
