@@ -1,20 +1,20 @@
-import 'package:_2025_prek/settings_page.dart';
 import 'package:flutter/material.dart';
 import 'dart:math';
+import 'package:_2025_prek/settings_page.dart';
 import 'package:_2025_prek/mood_page.dart';
 import 'package:_2025_prek/pages/entry_history_page.dart';
 import 'package:_2025_prek/profile_page.dart';
 
+
 class HomePage extends StatefulWidget {
-  const HomePage();
+  const HomePage({super.key});
 
   @override
-  State<HomePage> createState() {
-    return HomePageState();
-  }
+  State<HomePage> createState() => HomePageState();
 }
 
 class HomePageState extends State<HomePage> {
+
   final affirmations = [
     "I am super grateful for all the small joys that today brings.",
     "I am worthy of love, peace, and happiness.",
@@ -45,6 +45,7 @@ class HomePageState extends State<HomePage> {
   ];
 
   late String dailyAffirmation;
+  int _currentIndex = 1; 
 
   @override
   void initState() {
@@ -54,58 +55,24 @@ class HomePageState extends State<HomePage> {
 
   String getAffirmationForToday() {
     final today = DateTime.now();
-    final seed =
-        today.year * 10000 +
-        today.month * 100 +
-        today.day; //picks a new one each day based on date
+    final seed = today.year * 10000 + today.month * 100 + today.day;
     final random = Random(seed);
     return affirmations[random.nextInt(affirmations.length)];
   }
 
   @override
   Widget build(BuildContext context) {
-    // const pink = Color(0xFFFFC7E0);
-    // const peach = Color(0xFFFFE4B5);
-    const softWhite = Color(0xFFFFFFFF);
     const textColor = Color(0xFF94697E);
+    const softWhite = Color(0xFFFFFFFF);
 
     return Scaffold(
+  
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        leading: PopupMenuButton<String>(
-          icon: const Icon(Icons.menu, color: textColor, size: 30),
-          color: Colors.white,
-          onSelected: (value) {
-            if (value == 'profile') {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => const ProfilePage()),
-              );
-            } else if (value == 'history') {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => const EntryHistoryPage(),
-                ),
-              );
-            } else if (value == 'settings') {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => const SettingsPage()),
-              );
-            }
-          },
-
-          itemBuilder: (context) {
-            return const [
-              PopupMenuItem(value: 'profile', child: Text('Profile')),
-              PopupMenuItem(value: 'settings', child: Text('Settings')),
-              PopupMenuItem(value: 'history', child: Text('History')),
-            ];
-          },
-        ),
+        toolbarHeight: 20, 
       ),
+      extendBodyBehindAppBar: true,
       body: Container(
         decoration: const BoxDecoration(
           gradient: LinearGradient(
@@ -116,55 +83,48 @@ class HomePageState extends State<HomePage> {
         ),
         child: Center(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 40),
+       
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
             child: Column(
               children: [
-                //logo
+               
                 Container(
-                  height: 140,
-                  width: 140,
+                  height: 120, 
+                  width: 120,
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(40),
+                    borderRadius: BorderRadius.circular(35),
                     image: const DecorationImage(
-                      image: AssetImage(
-                        'images/prek-logo2.png',
-                      ), //showing logo and i added rounded corners so it would reflect the app icon look
+                      image: AssetImage('images/prek-logo2.png'),
                       fit: BoxFit.cover,
                     ),
                   ),
                 ),
 
-                const SizedBox(height: 50),
+                const SizedBox(height: 30),
 
-                //welcome text when you open homepage
                 const Text(
-                  "Welcome Back 🌞", //emoji to match our style
+                  "Welcome Back 🌞",
                   style: TextStyle(
-                    fontSize: 26,
+                    fontSize: 24,
                     fontWeight: FontWeight.w600,
                     color: textColor,
                     letterSpacing: 0.5,
                   ),
                 ),
 
-                //affirmation box
+                const SizedBox(height: 30),
+
+               
                 Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 35,
-                    vertical: 40,
-                  ),
+                  padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 35),
                   margin: const EdgeInsets.symmetric(horizontal: 10),
                   decoration: BoxDecoration(
-                    color: softWhite.withValues(alpha: 0.7),
+                    color: softWhite.withAlpha(180), 
                     borderRadius: BorderRadius.circular(30),
-                    border: Border.all(
-                      color: Colors.white.withValues(alpha: 0.5),
-                      width: 1.5,
-                    ),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.pink.withValues(alpha: 0.1),
-                        blurRadius: 20,
+                        color: Colors.pink.withAlpha(25),
+                        blurRadius: 15,
                         offset: const Offset(0, 10),
                       ),
                     ],
@@ -173,7 +133,7 @@ class HomePageState extends State<HomePage> {
                     '"$dailyAffirmation"',
                     textAlign: TextAlign.center,
                     style: const TextStyle(
-                      fontSize: 20,
+                      fontSize: 18,
                       fontStyle: FontStyle.italic,
                       height: 1.6,
                       color: textColor,
@@ -183,88 +143,79 @@ class HomePageState extends State<HomePage> {
 
                 const SizedBox(height: 30),
 
-                //info row
+       
                 const Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Icon(
-                      Icons.local_florist_outlined,
-                      color: textColor,
-                      size: 18,
-                    ),
+                    Icon(Icons.local_florist_outlined, color: textColor, size: 16),
                     SizedBox(width: 8),
                     Text(
                       "Your next affirmation will appear tomorrow",
-                      style: TextStyle(color: textColor, fontSize: 15),
+                      style: TextStyle(color: textColor, fontSize: 14),
                     ),
                     SizedBox(width: 8),
-                    Icon(
-                      Icons.local_florist_outlined,
-                      color: textColor,
-                      size: 18,
-                    ),
+                    Icon(Icons.local_florist_outlined, color: textColor, size: 16),
                   ],
                 ),
 
-                const SizedBox(height: 50),
+                const SizedBox(height: 40),
 
-                //start reflection button on homepage
-                //now flow is home->mood->reflection
                 Container(
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(40),
                     gradient: const LinearGradient(
-                      begin: Alignment.centerLeft,
-                      end: Alignment.centerRight,
-                      colors: [
-                        Color(0xFFFFC567),
-                        Color(0xFFFB7DA8),
-                        Color(0xFF058CD7),
-                      ],
+                      colors: [Color(0xFFFFC567), Color(0xFFFB7DA8), Color(0xFF058CD7)],
                     ),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.pinkAccent.withValues(alpha: 0.25),
-                        blurRadius: 15,
-                        offset: const Offset(0, 6),
-                      ),
-                    ],
                   ),
                   child: ElevatedButton(
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.transparent,
                       shadowColor: Colors.transparent,
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 50,
-                        vertical: 16,
-                      ),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(40),
-                      ),
+                      padding: const EdgeInsets.symmetric(horizontal: 50, vertical: 16),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(40)),
                     ),
                     onPressed: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => const MoodPage(),
-                        ),
-                      );
+                      Navigator.push(context, MaterialPageRoute(builder: (context) => const MoodPage()));
                     },
                     child: const Text(
                       "Start Reflection",
-                      style: TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.white,
-                        letterSpacing: 0.3,
-                      ),
+                      style: TextStyle(fontSize: 17, fontWeight: FontWeight.bold, color: Colors.white),
                     ),
                   ),
                 ),
+                const SizedBox(height: 80), 
               ],
             ),
           ),
         ),
+      ),
+
+
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: _currentIndex,
+        type: BottomNavigationBarType.fixed,
+        selectedItemColor: const Color(0xFFFB7DA8),
+        unselectedItemColor: Colors.grey,
+        showUnselectedLabels: true,
+        items: const [
+          BottomNavigationBarItem(icon: Icon(Icons.history), label: 'History'),
+          BottomNavigationBarItem(icon: Icon(Icons.home_outlined), label: 'Home'),
+          BottomNavigationBarItem(icon: Icon(Icons.person_outline), label: 'Profile'),
+          BottomNavigationBarItem(icon: Icon(Icons.settings_outlined), label: 'Settings'),
+        ],
+        onTap: (index) {
+          setState(() {
+            _currentIndex = index;
+          });
+
+          if (index == 0) {
+            Navigator.push(context, MaterialPageRoute(builder: (context) => const EntryHistoryPage()));
+          } else if (index == 2) {
+            Navigator.push(context, MaterialPageRoute(builder: (context) => const ProfilePage()));
+          } else if (index == 3) {
+            Navigator.push(context, MaterialPageRoute(builder: (context) => const SettingsPage()));
+          }
+        },
       ),
     );
   }
