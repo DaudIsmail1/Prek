@@ -5,7 +5,6 @@ import 'package:_2025_prek/mood_page.dart';
 import 'package:_2025_prek/pages/entry_history_page.dart';
 import 'package:_2025_prek/profile_page.dart';
 
-
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
 
@@ -14,7 +13,6 @@ class HomePage extends StatefulWidget {
 }
 
 class HomePageState extends State<HomePage> {
-
   final affirmations = [
     "I am super grateful for all the small joys that today brings.",
     "I am worthy of love, peace, and happiness.",
@@ -45,7 +43,7 @@ class HomePageState extends State<HomePage> {
   ];
 
   late String dailyAffirmation;
-  int _currentIndex = 1; 
+  int _currentIndex = 1;
 
   @override
   void initState() {
@@ -66,11 +64,10 @@ class HomePageState extends State<HomePage> {
     const softWhite = Color(0xFFFFFFFF);
 
     return Scaffold(
-  
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        toolbarHeight: 20, 
+        toolbarHeight: 20,
       ),
       extendBodyBehindAppBar: true,
       body: Container(
@@ -83,13 +80,11 @@ class HomePageState extends State<HomePage> {
         ),
         child: Center(
           child: SingleChildScrollView(
-       
             padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
             child: Column(
               children: [
-               
                 Container(
-                  height: 120, 
+                  height: 120,
                   width: 120,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(35),
@@ -114,12 +109,14 @@ class HomePageState extends State<HomePage> {
 
                 const SizedBox(height: 30),
 
-               
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 35),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 30,
+                    vertical: 35,
+                  ),
                   margin: const EdgeInsets.symmetric(horizontal: 10),
                   decoration: BoxDecoration(
-                    color: softWhite.withAlpha(180), 
+                    color: softWhite.withAlpha(180),
                     borderRadius: BorderRadius.circular(30),
                     boxShadow: [
                       BoxShadow(
@@ -143,18 +140,25 @@ class HomePageState extends State<HomePage> {
 
                 const SizedBox(height: 30),
 
-       
                 const Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Icon(Icons.local_florist_outlined, color: textColor, size: 16),
+                    Icon(
+                      Icons.local_florist_outlined,
+                      color: textColor,
+                      size: 16,
+                    ),
                     SizedBox(width: 8),
                     Text(
                       "Your next affirmation will appear tomorrow",
                       style: TextStyle(color: textColor, fontSize: 14),
                     ),
                     SizedBox(width: 8),
-                    Icon(Icons.local_florist_outlined, color: textColor, size: 16),
+                    Icon(
+                      Icons.local_florist_outlined,
+                      color: textColor,
+                      size: 16,
+                    ),
                   ],
                 ),
 
@@ -164,32 +168,49 @@ class HomePageState extends State<HomePage> {
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(40),
                     gradient: const LinearGradient(
-                      colors: [Color(0xFFFFC567), Color(0xFFFB7DA8), Color(0xFF058CD7)],
+                      colors: [
+                        Color(0xFFFFC567),
+                        Color(0xFFFB7DA8),
+                        Color(0xFF058CD7),
+                      ],
                     ),
                   ),
                   child: ElevatedButton(
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.transparent,
                       shadowColor: Colors.transparent,
-                      padding: const EdgeInsets.symmetric(horizontal: 50, vertical: 16),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(40)),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 50,
+                        vertical: 16,
+                      ),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(40),
+                      ),
                     ),
                     onPressed: () {
-                      Navigator.push(context, MaterialPageRoute(builder: (context) => const MoodPage()));
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const MoodPage(),
+                        ),
+                      );
                     },
                     child: const Text(
                       "Start Reflection",
-                      style: TextStyle(fontSize: 17, fontWeight: FontWeight.bold, color: Colors.white),
+                      style: TextStyle(
+                        fontSize: 17,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
+                      ),
                     ),
                   ),
                 ),
-                const SizedBox(height: 80), 
+                const SizedBox(height: 80),
               ],
             ),
           ),
         ),
       ),
-
 
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _currentIndex,
@@ -199,9 +220,18 @@ class HomePageState extends State<HomePage> {
         showUnselectedLabels: true,
         items: const [
           BottomNavigationBarItem(icon: Icon(Icons.history), label: 'History'),
-          BottomNavigationBarItem(icon: Icon(Icons.home_outlined), label: 'Home'),
-          BottomNavigationBarItem(icon: Icon(Icons.person_outline), label: 'Profile'),
-          BottomNavigationBarItem(icon: Icon(Icons.settings_outlined), label: 'Settings'),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.home_outlined),
+            label: 'Home',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.person_outline),
+            label: 'Profile',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.settings_outlined),
+            label: 'Settings',
+          ),
         ],
         onTap: (index) {
           setState(() {
@@ -209,11 +239,20 @@ class HomePageState extends State<HomePage> {
           });
 
           if (index == 0) {
-            Navigator.push(context, MaterialPageRoute(builder: (context) => const EntryHistoryPage()));
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => const EntryHistoryPage()),
+            );
           } else if (index == 2) {
-            Navigator.push(context, MaterialPageRoute(builder: (context) => const ProfilePage()));
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => const ProfilePage()),
+            );
           } else if (index == 3) {
-            Navigator.push(context, MaterialPageRoute(builder: (context) => const SettingsPage()));
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => const SettingsPage()),
+            );
           }
         },
       ),
